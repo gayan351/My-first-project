@@ -1,21 +1,22 @@
 # Life Map | Unified Task Manager
 
-Life Map is a professional productivity tool built with Next.js, React, and Genkit AI. It helps users map out their daily objectives with the help of AI-powered task breakdowns.
+Life Map is a professional productivity tool built with Next.js 15, React, and Genkit AI. It helps users map out their daily objectives with the help of AI-powered task breakdowns and clarity rationale.
 
-## Features
+## ✨ Features
 
-- **AI Task Breakdown**: Get suggested actionable sub-tasks for any complex objective.
-- **Multilingual Support**: Available in English, Spanish, French, and Japanese.
-- **Dark Mode**: Professional dark and light themes.
-- **Persistence**: Tasks and settings are saved locally in your browser.
-- **Modern UI**: Built with ShadCN UI and Tailwind CSS.
+- **AI Task Breakdown**: Transform complex objectives into actionable sub-tasks using Google Gemini.
+- **AI Clarity Rationale**: Understand the strategy behind every suggested breakdown.
+- **Multilingual Support**: Professional localized interface for English, Spanish, French, and Japanese.
+- **Dark Mode**: Optimized themes for focus and productivity.
+- **Persistence**: Your roadmap is saved locally in your browser.
+- **Modern UI**: Built with ShadCN UI, Tailwind CSS, and Lucide React icons.
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18+ 
-- An API Key for Google Gemini (for AI features)
+- Node.js 18+
+- A Google Gemini API Key
 
 ### Installation
 
@@ -30,23 +31,23 @@ Life Map is a professional productivity tool built with Next.js, React, and Genk
    npm install
    ```
 
-3. Set up environment variables:
-   Create a `.env` file in the root directory and add your Gemini API key:
+3. Configure Environment:
+   Create a `.env` file in the root directory:
    ```env
    GOOGLE_GENAI_API_KEY=your_api_key_here
    ```
 
-4. Run the development server:
+4. Launch:
    ```bash
    npm run dev
    ```
 
-Open [http://localhost:9002](http://localhost:9002) with your browser to see the result.
+Open [http://localhost:9002](http://localhost:9002) to start mapping your life.
 
-## Tech Stack
+## 🛠 Tech Stack
 
 - **Framework**: Next.js 15 (App Router)
-- **AI**: Genkit with Google AI (Gemini 2.5 Flash)
-- **Styling**: Tailwind CSS
-- **Components**: ShadCN UI
+- **AI Engine**: Genkit with Google AI (Gemini 2.5 Flash)
+- **Styling**: Tailwind CSS & ShadCN UI
 - **Icons**: Lucide React
+- **Language**: TypeScript

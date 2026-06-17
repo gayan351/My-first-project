@@ -150,7 +150,7 @@ export default function LifeMapPage() {
               <p className="text-sm opacity-60">Add a task to start your roadmap.</p>
             </div>
           ) : (
-            <>
+            <div className="space-y-8">
               {/* Active Tasks */}
               {activeTasks.length > 0 && (
                 <div className="space-y-4">
@@ -204,7 +204,7 @@ export default function LifeMapPage() {
                   </div>
                 </div>
               )}
-            </>
+            </div>
           )}
         </div>
       </main>
