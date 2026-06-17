@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Plus, ListTodo, MapPin, Search } from "lucide-react";
+import { Plus, ListTodo, MapPin } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Task } from "@/lib/types";
@@ -25,9 +25,20 @@ export default function LifeMapPage() {
   // Persistence
   useEffect(() => {
     const savedTasks = localStorage.getItem("life-map-tasks");
-    const savedLang = localStorage.getItem("life-map-lang") as Language;
-    if (savedTasks) setTasks(JSON.parse(savedTasks));
-    if (savedLang) setLang(savedLang);
+    const savedLang = localStorage.getItem("life-map-lang");
+    
+    if (savedTasks) {
+      try {
+        setTasks(JSON.parse(savedTasks));
+      } catch (e) {
+        console.error("Failed to parse saved tasks", e);
+      }
+    }
+    
+    if (savedLang && Object.keys(translations).includes(savedLang)) {
+      setLang(savedLang as Language);
+    }
+    
     setIsMounted(true);
   }, []);
 
@@ -72,6 +83,9 @@ export default function LifeMapPage() {
   };
 
   if (!isMounted) return null;
+
+  const activeTasks = tasks.filter(task => !task.completed);
+  const completedTasks = tasks.filter(task => task.completed);
 
   return (
     <div className="min-h-screen flex flex-col bg-background selection:bg-primary/20">
@@ -138,34 +152,38 @@ export default function LifeMapPage() {
           ) : (
             <>
               {/* Active Tasks */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between px-2">
-                  <h3 className="text-xs font-headline font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-                    {t.pending}
-                    <span className="h-1 w-1 rounded-full bg-primary" />
-                  </h3>
-                  <span className="text-[10px] font-mono text-muted-foreground/50">
-                    {tasks.filter(t => !t.completed).length} items
-                  </span>
+              {activeTasks.length > 0 && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between px-2">
+                    <h3 className="text-xs font-headline font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+                      {t.pending}
+                      <span className="h-1 w-1 rounded-full bg-primary" />
+                    </h3>
+                    <span className="text-[10px] font-mono text-muted-foreground/50">
+                      {activeTasks.length} items
+                    </span>
+                  </div>
+                  <div className="space-y-3">
+                    {activeTasks.map(task => (
+                      <TaskItem 
+                        key={task.id} 
+                        task={task} 
+                        onToggle={toggleTask} 
+                        onDelete={deleteTask}
+                        onSuggest={(t) => setSuggestingTask(t)}
+                        t={t}
+                      />
+                    ))}
+                  </div>
                 </div>
-                <div className="space-y-3">
-                  {tasks.filter(task => !task.completed).map(task => (
-                    <TaskItem 
-                      key={task.id} 
-                      task={task} 
-                      onToggle={toggleTask} 
-                      onDelete={deleteTask}
-                      onSuggest={(t) => setSuggestingTask(t)}
-                      t={t}
-                    />
-                  ))}
-                </div>
-              </div>
+              )}
 
-              {tasks.some(t => t.completed) && <Separator className="bg-border/50" />}
+              {activeTasks.length > 0 && completedTasks.length > 0 && (
+                <Separator className="bg-border/50" />
+              )}
 
               {/* Completed Tasks */}
-              {tasks.some(t => t.completed) && (
+              {completedTasks.length > 0 && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between px-2">
                     <h3 className="text-xs font-headline font-bold uppercase tracking-widest text-muted-foreground/60">
@@ -173,7 +191,7 @@ export default function LifeMapPage() {
                     </h3>
                   </div>
                   <div className="space-y-3">
-                    {tasks.filter(task => task.completed).map(task => (
+                    {completedTasks.map(task => (
                       <TaskItem 
                         key={task.id} 
                         task={task} 
